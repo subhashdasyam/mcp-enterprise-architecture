@@ -31,6 +31,7 @@ Think of MCP as the universal translator for enterprise AI, enabling your LLM to
 When a client application needs to access account balance and Bitcoin price data, something remarkable happens behind the scenes:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph LR
     App[Client Application] --> Validator[Enterprise Validator]
     Validator --> Discovery[Tool Discovery]
@@ -39,6 +40,16 @@ graph LR
     Account --> Response[Unified Response]
     Market --> Response
     Response --> App
+
+    classDef appLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef validatorLayer fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+    classDef toolLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+    classDef responseLayer fill:#e0e7ff,stroke:#6366f1,stroke-width:2px,color:#4338ca
+
+    class App appLayer
+    class Validator validatorLayer
+    class Discovery,Account,Market toolLayer
+    class Response responseLayer
 ```
 
 The beauty lies in its simplicity:
@@ -156,27 +167,42 @@ The room fell silent as the metaphor landed.
 Sarah clicked to her first slide: a simple but powerful diagram that would reshape how GlobalBank thought about AI architecture.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Traditional Direct Approach"
+    subgraph Traditional ["Traditional Direct Approach"]
         User1[User Request] --> LLM1[LLM - Unmanaged]
         LLM1 --> Tools1[Enterprise Tools]
         Tools1 --> Chaos[6 Enterprise Problems]
     end
 
-    subgraph "Enterprise Validator Approach"
-        subgraph "Enterprise Validator Architecture"
+    subgraph ValidatorApproach ["Enterprise Validator Approach"]
+        subgraph ValidatorArch ["Enterprise Validator Architecture"]
             User2[User Request] --> Validator[Enterprise Validator]
             Validator --> Tools2[Enterprise Tools]
             Tools2 --> Enterprise[Enterprise Excellence]
         end
 
-        subgraph "External LLM Infrastructure (HA Managed Separately)"
+        subgraph LLMInfra ["External LLM Infrastructure (HA Managed Separately)"]
             LLM2[HA LLM Service]
         end
 
         Validator -.->|"Optimized Connectivity"| LLM2
         LLM2 -.->|"HA Service Response"| Validator
     end
+
+    classDef userLayer fill:#f0f9ff,stroke:#3b82f6,stroke-width:2px,color:#1e40af
+    classDef llmLayer fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#d97706
+    classDef validatorLayer fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+    classDef toolLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+    classDef problemLayer fill:#fef2f2,stroke:#ef4444,stroke-width:3px,color:#dc2626
+    classDef excellenceLayer fill:#ecfdf5,stroke:#10b981,stroke-width:3px,color:#047857
+
+    class User1,User2 userLayer
+    class LLM1,LLM2 llmLayer
+    class Validator validatorLayer
+    class Tools1,Tools2 toolLayer
+    class Chaos problemLayer
+    class Enterprise excellenceLayer
 ```
 
 ### The Single Solution to Six Problems
@@ -224,13 +250,14 @@ Sarah smiled. She had been waiting for this question.
 *"The beauty of the Validator pattern is that it's non-invasive. We deploy it as a middleware layer between our AI and our existing systems. No changes to your customer databases, no modifications to your market data feeds, no disruption to your core operations."*
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Enterprise Layer"
+    subgraph EnterpriseLayer ["Enterprise Layer"]
         Client[Client Applications]
         Client --> Validator
     end
 
-    subgraph "Intelligence Layer - Enterprise Validator"
+    subgraph IntelligenceLayer ["Intelligence Layer - Enterprise Validator"]
         Validator[Enterprise Validator]
         Validator --> Auth[Authentication]
         Validator --> Cache[Intelligent Cache]
@@ -238,11 +265,11 @@ graph TB
         Validator --> Discovery[Dynamic Discovery]
     end
 
-    subgraph "External LLM Infrastructure (HA Managed Separately)"
+    subgraph LLMInfra ["External LLM Infrastructure (HA Managed Separately)"]
         LLM[HA LLM Service]
     end
 
-    subgraph "Tool Layer"
+    subgraph ToolLayer ["Tool Layer"]
         Discovery --> Accounts[Account Services]
         Discovery --> Market[Market Data]
         Discovery --> Regulatory[Regulatory Tools]
@@ -251,6 +278,20 @@ graph TB
 
     Validator -.->|"Optimized LLM Connectivity"| LLM
     LLM -.->|"HA Service Response"| Validator
+
+    classDef appLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef validatorLayer fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+    classDef validatorComponents fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#15803d
+    classDef llmLayer fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#d97706
+    classDef toolLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+    classDef securityLayer fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7c3aed
+
+    class Client appLayer
+    class Validator validatorLayer
+    class Cache,Discovery validatorComponents
+    class Auth,Audit securityLayer
+    class LLM llmLayer
+    class Accounts,Market,Regulatory,Trading toolLayer
 ```
 
 ### The Architecture Crystallizes
@@ -305,15 +346,16 @@ The team faced the classic enterprise challenge: building something that was sim
 Sarah drew three horizontal layers on the whiteboard, each representing a critical aspect of enterprise AI architecture:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Application Layer"
+    subgraph AppLayer ["Application Layer"]
         Web[Web Interfaces]
         Mobile[Mobile Apps]
         API[API Clients]
         Integration[Integration Systems]
     end
 
-    subgraph "Intelligence Layer - The Enterprise Validator"
+    subgraph ValidatorLayer ["Intelligence Layer - The Enterprise Validator"]
         Auth[Authentication & Authorization]
         Validate[Request Validation & Transformation]
         Cache[Intelligent Semantic Cache]
@@ -322,7 +364,7 @@ graph TB
         Circuit[Circuit Breaker & Fault Tolerance]
     end
 
-    subgraph "Service Layer"
+    subgraph ServiceLayer ["Service Layer"]
         Registry[Service Discovery Registry]
         Customer[Customer Systems]
         Trading[Trading Platforms]
@@ -330,6 +372,20 @@ graph TB
         Regulatory[Regulatory Tools]
         External[External APIs]
     end
+
+    classDef appLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef validatorSecurity fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7c3aed
+    classDef validatorCore fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+    classDef validatorPerf fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#15803d
+    classDef serviceLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+    classDef registryLayer fill:#fff7ed,stroke:#f97316,stroke-width:2px,color:#ea580c
+
+    class Web,Mobile,API,Integration appLayer
+    class Auth,Audit validatorSecurity
+    class Validate,Route validatorCore
+    class Cache,Circuit validatorPerf
+    class Registry registryLayer
+    class Customer,Trading,Market,Regulatory,External serviceLayer
 ```
 
 ### Layer 1: Authentication & Authorization Architecture
@@ -373,26 +429,27 @@ The Enterprise Validator architecture supports three primary LLM deployment patt
 #### Pattern 1: On-Premises LLM Infrastructure
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Enterprise Data Center"
-        subgraph "Application Layer"
+    subgraph DataCenter ["Enterprise Data Center"]
+        subgraph AppLayer ["Application Layer"]
             Apps[Client Applications]
         end
 
-        subgraph "Enterprise Validator Layer"
+        subgraph ValidatorLayer ["Enterprise Validator Layer"]
             Validator[Enterprise Validator]
             Cache[Intelligent Cache]
             Auth[Authentication]
             Circuit[Circuit Breaker]
         end
 
-        subgraph "LLM Infrastructure (Managed Separately)"
+        subgraph LLMInfra ["LLM Infrastructure (Managed Separately)"]
             LLMCluster[HA LLM Cluster]
             LLMLoad[LLM Load Balancer]
             LLMMonitor[LLM Monitoring]
         end
 
-        subgraph "MCP Tools Layer"
+        subgraph ToolsLayer ["MCP Tools Layer"]
             Tools[Enterprise MCP Tools]
         end
     end
@@ -401,6 +458,20 @@ graph TB
     Validator --> LLMCluster
     LLMCluster --> Validator
     Validator --> Tools
+
+    classDef appLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef validatorCore fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+    classDef validatorSecurity fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7c3aed
+    classDef validatorPerf fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#15803d
+    classDef llmLayer fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#d97706
+    classDef toolLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+
+    class Apps appLayer
+    class Validator validatorCore
+    class Auth validatorSecurity
+    class Cache,Circuit validatorPerf
+    class LLMCluster,LLMLoad,LLMMonitor llmLayer
+    class Tools toolLayer
 ```
 
 **On-Premises Characteristics**:
@@ -412,26 +483,27 @@ graph TB
 #### Pattern 2: Cloud LLM with Private Network Connectivity
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Enterprise On-Premises"
-        subgraph "Application Layer"
+    subgraph OnPrem ["Enterprise On-Premises"]
+        subgraph AppLayer ["Application Layer"]
             Apps[Client Applications]
         end
 
-        subgraph "Enterprise Validator Layer"
+        subgraph ValidatorLayer ["Enterprise Validator Layer"]
             Validator[Enterprise Validator]
             Cache[Intelligent Cache]
             Auth[Authentication]
             Circuit[Circuit Breaker]
         end
 
-        subgraph "MCP Tools Layer"
+        subgraph ToolsLayer ["MCP Tools Layer"]
             Tools[Enterprise MCP Tools]
         end
     end
 
-    subgraph "Cloud Infrastructure"
-        subgraph "LLM Infrastructure (Cloud Managed)"
+    subgraph CloudInfra ["Cloud Infrastructure"]
+        subgraph LLMCloudInfra ["LLM Infrastructure (Cloud Managed)"]
             CloudLLM[Cloud LLM Service]
             CloudHA[Cloud HA & Scaling]
             CloudMonitor[Cloud Monitoring]
@@ -442,6 +514,21 @@ graph TB
     Validator -.->|"Private Network/VPN"| CloudLLM
     CloudLLM -.->|"Private Network/VPN"| Validator
     Validator --> Tools
+
+    classDef appLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef validatorCore fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+    classDef validatorSecurity fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7c3aed
+    classDef validatorPerf fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#15803d
+    classDef llmCloud fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#d97706
+    classDef toolLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+    classDef cloudBG fill:#f0f9ff,stroke:#3b82f6,stroke-width:2px,color:#1e40af,stroke-dasharray: 5 5
+
+    class Apps appLayer
+    class Validator validatorCore
+    class Auth validatorSecurity
+    class Cache,Circuit validatorPerf
+    class CloudLLM,CloudHA,CloudMonitor llmCloud
+    class Tools toolLayer
 ```
 
 **Cloud with Private Network Characteristics**:
@@ -453,22 +540,23 @@ graph TB
 #### Pattern 3: Hybrid LLM Deployment
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Multi-Region Enterprise Architecture"
-        subgraph "Primary Data Center"
+    subgraph MultiRegion ["Multi-Region Enterprise Architecture"]
+        subgraph PrimaryDC ["Primary Data Center"]
             Apps1[Applications]
             Validator1[Enterprise Validator]
             Tools1[MCP Tools]
         end
 
-        subgraph "Secondary Data Center"
+        subgraph SecondaryDC ["Secondary Data Center"]
             Apps2[Applications]
             Validator2[Enterprise Validator]
             Tools2[MCP Tools]
         end
     end
 
-    subgraph "LLM Infrastructure Options"
+    subgraph LLMOptions ["LLM Infrastructure Options"]
         OnPremLLM[On-Premises LLM]
         CloudLLM[Cloud LLM Service]
         PartnerLLM[Partner LLM Infrastructure]
@@ -478,6 +566,22 @@ graph TB
     Validator1 -.->|"Failover"| CloudLLM
     Validator2 --> CloudLLM
     Validator2 -.->|"Failover"| OnPremLLM
+
+    classDef appLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef validatorCore fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+    classDef toolLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+    classDef llmOnPrem fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#d97706
+    classDef llmCloud fill:#e0f2fe,stroke:#0ea5e9,stroke-width:2px,color:#0284c7
+    classDef llmPartner fill:#fdf4ff,stroke:#c084fc,stroke-width:2px,color:#9333ea
+    classDef primaryRegion fill:#f0fdf4,stroke:#22c55e,stroke-width:2px
+    classDef secondaryRegion fill:#fef2f2,stroke:#ef4444,stroke-width:2px
+
+    class Apps1,Apps2 appLayer
+    class Validator1,Validator2 validatorCore
+    class Tools1,Tools2 toolLayer
+    class OnPremLLM llmOnPrem
+    class CloudLLM llmCloud
+    class PartnerLLM llmPartner
 ```
 
 **Hybrid Deployment Characteristics**:
@@ -648,8 +752,9 @@ The Head of Operations nodded grimly. *"Last month, adding a simple currency con
 Sarah turned to the whiteboard and drew a simple but powerful comparison:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Traditional Static Configuration"
+    subgraph TraditionalConfig ["Traditional Static Configuration"]
         App1[Customer Service App] -.->|"Hard-coded endpoints"| Tool1[Account Service]
         App1 -.->|"Hard-coded endpoints"| Tool2[Market Data]
         App2[Trading App] -.->|"Hard-coded endpoints"| Tool1
@@ -660,12 +765,25 @@ graph TB
         NewTool[New FX Service] -.->|"Requires updating all configs"| Config[Configuration Nightmare]
     end
 
-    subgraph "Dynamic Service Discovery"
+    subgraph DynamicDiscovery ["Dynamic Service Discovery"]
         Apps[All Applications] --> Discovery[Service Discovery Registry]
         Discovery --> AvailableTools[Available Tools]
         NewTool2[New FX Service] -->|"Auto-registers"| Discovery
         Discovery -->|"Auto-available to authorized applications"| Apps
     end
+
+    classDef appLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef toolLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+    classDef registryLayer fill:#fff7ed,stroke:#f97316,stroke-width:2px,color:#ea580c
+    classDef problemLayer fill:#fef2f2,stroke:#ef4444,stroke-width:3px,color:#dc2626
+    classDef solutionLayer fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#15803d
+    classDef newToolLayer fill:#fdf4ff,stroke:#c084fc,stroke-width:2px,color:#9333ea
+
+    class App1,App2,App3,Apps appLayer
+    class Tool1,Tool2,Tool3,Tool4,AvailableTools toolLayer
+    class Discovery registryLayer
+    class Config problemLayer
+    class NewTool,NewTool2 newToolLayer
 ```
 
 ### The Enterprise Service Registry Architecture
@@ -691,8 +809,9 @@ The Chief Security Officer raised a critical question: *"This sounds like it cou
 **Enterprise Permission Model**:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Application-Based Service Discovery"
+    subgraph AppBasedDiscovery ["Application-Based Service Discovery"]
         App[Application Request] --> Registry[Service Registry]
         Registry --> RoleCheck[Application Verification]
         RoleCheck --> CustomerService[Customer Service Tools]
@@ -708,6 +827,22 @@ graph TB
         ComplianceTools --> AuditTrails[Audit Systems]
         ComplianceTools --> RegulatoryReports[Regulatory Reports]
     end
+
+    classDef appLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef registryLayer fill:#fff7ed,stroke:#f97316,stroke-width:2px,color:#ea580c
+    classDef securityLayer fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7c3aed
+    classDef customerLayer fill:#ecfdf5,stroke:#10b981,stroke-width:2px,color:#047857
+    classDef tradingLayer fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#d97706
+    classDef complianceLayer fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#374151
+    classDef toolLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+
+    class App appLayer
+    class Registry registryLayer
+    class RoleCheck securityLayer
+    class CustomerService customerLayer
+    class TradingTools tradingLayer
+    class ComplianceTools complianceLayer
+    class AccountAccess,BasicMarket,AdvancedMarket,ExecutionTools,AuditTrails,RegulatoryReports toolLayer
 ```
 
 **Example in Practice**:
@@ -735,8 +870,9 @@ Sarah smiled. This was where the architecture became truly elegant.
 **The GitOps Service Discovery Pattern**:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph LR
-    subgraph "Configuration Management"
+    subgraph ConfigMgmt ["Configuration Management"]
         DevTeam[Development Teams] --> PR[Pull Request]
         PR --> CodeReview[Code Review]
         CodeReview --> Security[Security Approval]
@@ -744,11 +880,25 @@ graph LR
         Compliance --> Merge[Merge to Main]
     end
 
-    subgraph "Automatic Deployment"
+    subgraph AutoDeploy ["Automatic Deployment"]
         Merge --> Registry[Service Registry Update]
         Registry --> Live[Live Configuration]
         Live --> AuditTrail[Audit Trail]
     end
+
+    classDef devLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef gitOpsLayer fill:#ecfdf5,stroke:#10b981,stroke-width:2px,color:#047857
+    classDef securityLayer fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7c3aed
+    classDef complianceLayer fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#374151
+    classDef registryLayer fill:#fff7ed,stroke:#f97316,stroke-width:2px,color:#ea580c
+    classDef auditLayer fill:#fdf4ff,stroke:#c084fc,stroke-width:2px,color:#9333ea
+
+    class DevTeam devLayer
+    class PR,CodeReview,Merge gitOpsLayer
+    class Security securityLayer
+    class Compliance complianceLayer
+    class Registry,Live registryLayer
+    class AuditTrail auditLayer
 ```
 
 **Real-World Example**:
@@ -774,8 +924,9 @@ When the Treasury team wants to give Customer Service access to foreign exchange
 **Capacity Management**: As services approach capacity limits, the registry automatically distributes load or provides degraded service options rather than failing completely.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Multi-Region Service Discovery"
+    subgraph MultiRegionDiscovery ["Multi-Region Service Discovery"]
         App[Application Request] --> Registry[Global Registry]
         Registry --> HealthCheck[Health Assessment]
         HealthCheck --> USEast[US East Services]
@@ -787,6 +938,20 @@ graph TB
         Europe -.->|"Failover"| USEast
         Asia -.->|"Failover"| Europe
     end
+
+    classDef appLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef registryLayer fill:#fff7ed,stroke:#f97316,stroke-width:2px,color:#ea580c
+    classDef healthLayer fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#15803d
+    classDef regionUS fill:#e0f2fe,stroke:#0ea5e9,stroke-width:2px,color:#0284c7
+    classDef regionEurope fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#d97706
+    classDef regionAsia fill:#fdf4ff,stroke:#c084fc,stroke-width:2px,color:#9333ea
+
+    class App appLayer
+    class Registry registryLayer
+    class HealthCheck healthLayer
+    class USEast,USWest regionUS
+    class Europe regionEurope
+    class Asia regionAsia
 ```
 
 ### The Business Impact Transformation
@@ -876,36 +1041,47 @@ Sarah nodded. Enterprise AI isn't just about functionality, it's about building 
 Sarah sketched the comprehensive resilience strategy that would make their AI platform bulletproof:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Global Resilience Architecture"
-        subgraph "Application Resilience"
+    subgraph GlobalResilience ["Global Resilience Architecture"]
+        subgraph AppResilience ["Application Resilience"]
             Circuit[Circuit Breakers]
             Retry[Intelligent Retry Logic]
             Timeout[Adaptive Timeouts]
             Fallback[Graceful Fallbacks]
         end
 
-        subgraph "Service Resilience"
+        subgraph ServiceResilience ["Service Resilience"]
             LoadBalancer[Intelligent Load Balancing]
             HealthCheck[Continuous Health Monitoring]
             AutoScale[Automatic Scaling]
             ServiceMesh[Service Mesh Communication]
         end
 
-        subgraph "Data Resilience"
+        subgraph DataResilience ["Data Resilience"]
             Replication[Multi-Region Replication]
             Backup[Continuous Backup]
             Consistency[Eventual Consistency]
             Recovery[Point-in-Time Recovery]
         end
 
-        subgraph "Infrastructure Resilience"
+        subgraph InfraResilience ["Infrastructure Resilience"]
             MultiRegion[Multi-Region Deployment]
             MultiCloud[Multi-Cloud Strategy]
             CDN[Global Content Distribution]
             DNS[Intelligent DNS Routing]
         end
     end
+
+    classDef appResilienceLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef serviceResilienceLayer fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+    classDef dataResilienceLayer fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#d97706
+    classDef infraResilienceLayer fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7c3aed
+
+    class Circuit,Retry,Timeout,Fallback appResilienceLayer
+    class LoadBalancer,HealthCheck,AutoScale,ServiceMesh serviceResilienceLayer
+    class Replication,Backup,Consistency,Recovery dataResilienceLayer
+    class MultiRegion,MultiCloud,CDN,DNS infraResilienceLayer
 ```
 
 ### Circuit Breaker Patterns for Enterprise AI
@@ -938,21 +1114,34 @@ The Head of Trading Technology raised a concern: *"Caching is great for performa
 **Enterprise-Grade Semantic Caching**:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Intelligent Cache Architecture"
+    subgraph IntelligentCache ["Intelligent Cache Architecture"]
         Request[User Request] --> CacheCheck[Cache Analysis]
         CacheCheck --> Freshness[Freshness Evaluation]
         Freshness --> BusinessRules[Business Rules Check]
         BusinessRules --> CacheHit[Cache Hit]
         BusinessRules --> LiveData[Live Data Fetch]
 
-        subgraph "Cache Intelligence"
+        subgraph CacheIntelligence ["Cache Intelligence"]
             Semantic[Semantic Similarity]
             TTL[Business-Aware TTL]
             Priority[Priority-Based Eviction]
             Warming[Predictive Cache Warming]
         end
     end
+
+    classDef requestLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef cacheLayer fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#15803d
+    classDef businessLayer fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#d97706
+    classDef dataLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+    classDef intelligenceLayer fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7c3aed
+
+    class Request requestLayer
+    class CacheCheck,CacheHit cacheLayer
+    class Freshness,BusinessRules businessLayer
+    class LiveData dataLayer
+    class Semantic,TTL,Priority,Warming intelligenceLayer
 ```
 
 **Business-Aware Cache Management**:
@@ -977,21 +1166,22 @@ graph TB
 Unlike traditional disaster recovery with passive backup sites, the Enterprise Validator demands active-active deployment across multiple regions while coordinating with LLM infrastructure deployment patterns:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Global Enterprise Validator Architecture"
-        subgraph "US East Region"
+    subgraph GlobalValidatorArch ["Global Enterprise Validator Architecture"]
+        subgraph USEastRegion ["US East Region"]
             USValidator[Enterprise Validator]
             USData[Data Layer]
             USCache[Cache Layer]
         end
 
-        subgraph "US West Region"
+        subgraph USWestRegion ["US West Region"]
             WSTValidator[Enterprise Validator]
             WSTData[Data Layer]
             WSTCache[Cache Layer]
         end
 
-        subgraph "European Region"
+        subgraph EuropeanRegion ["European Region"]
             EUValidator[Enterprise Validator]
             EUData[Data Layer]
             EUCache[Cache Layer]
@@ -1006,7 +1196,7 @@ graph TB
         EUValidator -.->|"Cross-region replication"| USValidator
     end
 
-    subgraph "LLM Infrastructure (HA Managed Separately)"
+    subgraph LLMInfrastructure ["LLM Infrastructure (HA Managed Separately)"]
         OnPremLLM[On-Premises LLM]
         CloudLLM[Cloud LLM Services]
         RegionalLLM[Regional LLM Endpoints]
@@ -1015,6 +1205,20 @@ graph TB
     USValidator -.->|"LLM Connectivity"| OnPremLLM
     WSTValidator -.->|"LLM Connectivity"| CloudLLM
     EUValidator -.->|"LLM Connectivity"| RegionalLLM
+
+    classDef globalLayer fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#374151
+    classDef validatorLayer fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+    classDef dataLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+    classDef cacheLayer fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#15803d
+    classDef usRegion fill:#e0f2fe,stroke:#0ea5e9,stroke-width:2px,color:#0284c7
+    classDef euRegion fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#d97706
+    classDef llmLayer fill:#fdf4ff,stroke:#c084fc,stroke-width:2px,color:#9333ea
+
+    class GlobalLB globalLayer
+    class USValidator,WSTValidator,EUValidator validatorLayer
+    class USData,WSTData,EUData dataLayer
+    class USCache,WSTCache,EUCache cacheLayer
+    class OnPremLLM,CloudLLM,RegionalLLM llmLayer
 ```
 
 **Multi-Region LLM Integration Patterns**:
@@ -1061,13 +1265,14 @@ When the same data is modified in multiple regions simultaneously:
 **Adaptive Scaling Architecture**:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Extreme Load Management"
+    subgraph ExtremeLoadMgmt ["Extreme Load Management"]
         Monitor[Load Monitoring] --> Predict[Predictive Scaling]
         Predict --> Scale[Auto-Scaling Triggers]
         Scale --> Priority[Priority-Based Load Shedding]
 
-        subgraph "Load Shedding Strategy"
+        subgraph LoadSheddingStrategy ["Load Shedding Strategy"]
             Critical[Critical Business Functions]
             Important[Important but Deferrable]
             Optional[Optional Features]
@@ -1079,6 +1284,22 @@ graph TB
         Priority -.->|"Suspend during overload"| Optional
         Priority -.->|"Pause during overload"| Background
     end
+
+    classDef monitoringLayer fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7c3aed
+    classDef scalingLayer fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+    classDef priorityLayer fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#d97706
+    classDef criticalLayer fill:#fecaca,stroke:#dc2626,stroke-width:3px,color:#991b1b
+    classDef importantLayer fill:#fed7aa,stroke:#ea580c,stroke-width:2px,color:#c2410c
+    classDef optionalLayer fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#d97706
+    classDef backgroundLayer fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#374151
+
+    class Monitor monitoringLayer
+    class Predict,Scale scalingLayer
+    class Priority priorityLayer
+    class Critical criticalLayer
+    class Important importantLayer
+    class Optional optionalLayer
+    class Background backgroundLayer
 ```
 
 **Business-Priority Load Management**:
@@ -1166,8 +1387,9 @@ She clicked to her first slide: a roadmap that balanced ambition with pragmatism
 **Architectural Focus**: Deploy foundational validator functionality with basic enterprise security and reliability patterns.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Foundation Architecture"
+    subgraph FoundationArch ["Foundation Architecture"]
         Apps[Existing Applications] --> BasicValidator[Basic Validator]
         BasicValidator --> Auth[Authentication Layer]
         BasicValidator --> Cache[Basic Caching]
@@ -1176,6 +1398,22 @@ graph TB
 
         BasicValidator -.->|"Parallel deployment"| LegacyPath[Legacy Direct Access]
     end
+
+    classDef appLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef validatorLayer fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+    classDef securityLayer fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7c3aed
+    classDef cacheLayer fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#15803d
+    classDef auditLayer fill:#fdf4ff,stroke:#c084fc,stroke-width:2px,color:#9333ea
+    classDef toolLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+    classDef legacyLayer fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#374151,stroke-dasharray: 5 5
+
+    class Apps appLayer
+    class BasicValidator validatorLayer
+    class Auth securityLayer
+    class Cache cacheLayer
+    class Audit auditLayer
+    class Tools toolLayer
+    class LegacyPath legacyLayer
 ```
 
 **Implementation Strategy**:
@@ -1199,8 +1437,9 @@ graph TB
 **Architectural Focus**: Comprehensive security architecture and advanced service discovery patterns.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Security and Compliance Architecture"
+    subgraph SecurityComplianceArch ["Security and Compliance Architecture"]
         Users[Enterprise Users] --> RBAC[Role-Based Access Control]
         RBAC --> Validator[Enhanced Validator]
         Validator --> ServiceRegistry[Service Discovery Registry]
@@ -1210,6 +1449,22 @@ graph TB
         ComplianceEngine --> RegulatoryReports[Automated Regulatory Reports]
         ComplianceEngine --> AuditDashboard[Real-time Audit Dashboard]
     end
+
+    classDef userLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef securityLayer fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7c3aed
+    classDef validatorLayer fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+    classDef registryLayer fill:#fff7ed,stroke:#f97316,stroke-width:2px,color:#ea580c
+    classDef toolLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+    classDef complianceLayer fill:#fdf4ff,stroke:#c084fc,stroke-width:2px,color:#9333ea
+    classDef reportingLayer fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#374151
+
+    class Users userLayer
+    class RBAC securityLayer
+    class Validator validatorLayer
+    class ServiceRegistry registryLayer
+    class SecureTools toolLayer
+    class ComplianceEngine complianceLayer
+    class RegulatoryReports,AuditDashboard reportingLayer
 ```
 
 **Implementation Highlights**:
@@ -1233,8 +1488,9 @@ graph TB
 **Architectural Focus**: Advanced caching architecture, multi-region deployment patterns, and intelligent optimization systems.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Performance and Scale Architecture"
+    subgraph PerformanceScaleArch ["Performance and Scale Architecture"]
         GlobalApps[Global Application Base] --> LoadBalancer[Intelligent Load Balancer]
         LoadBalancer --> USValidator[US Region Validator]
         LoadBalancer --> EUValidator[EU Region Validator]
@@ -1247,6 +1503,24 @@ graph TB
         AdvancedCache --> MLOptimization[ML-Powered Optimization]
         MLOptimization --> PredictiveScaling[Predictive Scaling]
     end
+
+    classDef appLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef loadBalancerLayer fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#374151
+    classDef validatorUS fill:#e0f2fe,stroke:#0ea5e9,stroke-width:2px,color:#0284c7
+    classDef validatorEU fill:#fef3c7,stroke:#f59e0b,stroke-width:2px,color:#d97706
+    classDef validatorAsia fill:#fdf4ff,stroke:#c084fc,stroke-width:2px,color:#9333ea
+    classDef cacheLayer fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#15803d
+    classDef mlLayer fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7c3aed
+    classDef scalingLayer fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+
+    class GlobalApps appLayer
+    class LoadBalancer loadBalancerLayer
+    class USValidator validatorUS
+    class EUValidator validatorEU
+    class AsiaValidator validatorAsia
+    class AdvancedCache cacheLayer
+    class MLOptimization mlLayer
+    class PredictiveScaling scalingLayer
 ```
 
 **Advanced Features**:
@@ -1399,15 +1673,16 @@ The transformation wasn't achieved through revolutionary technology, it was acco
 **The Three-Layer Enterprise Pattern**:
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f0f9ff", "primaryTextColor": "#1e40af", "primaryBorderColor": "#2563eb", "lineColor": "#64748b", "secondaryColor": "#ecfdf5", "tertiaryColor": "#fef3c7"}}}%%
 graph TB
-    subgraph "Application Excellence"
+    subgraph AppExcellence ["Application Excellence"]
         Mobile[Mobile Apps]
         Web[Web Interfaces]
         API[API Integrations]
         Legacy[Legacy System Integration]
     end
 
-    subgraph "Intelligence Layer - Enterprise Validator"
+    subgraph IntelligenceLayer ["Intelligence Layer - Enterprise Validator"]
         Auth[Enterprise Authentication]
         Discovery[Dynamic Service Discovery]
         Cache[Intelligent Semantic Cache]
@@ -1416,7 +1691,7 @@ graph TB
         Scale[Predictive Scaling & Optimization]
     end
 
-    subgraph "Service Ecosystem"
+    subgraph ServiceEcosystem ["Service Ecosystem"]
         Customer[Customer Services]
         Trading[Trading Platforms]
         Market[Market Data Feeds]
@@ -1424,6 +1699,24 @@ graph TB
         Compliance[Regulatory Systems]
         External[External AI Services]
     end
+
+    classDef appLayer fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e40af
+    classDef securityLayer fill:#f3e8ff,stroke:#9333ea,stroke-width:2px,color:#7c3aed
+    classDef discoveryLayer fill:#fff7ed,stroke:#f97316,stroke-width:2px,color:#ea580c
+    classDef cacheLayer fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#15803d
+    classDef auditLayer fill:#fdf4ff,stroke:#c084fc,stroke-width:2px,color:#9333ea
+    classDef resilienceLayer fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#166534
+    classDef scalingLayer fill:#e0f2fe,stroke:#0ea5e9,stroke-width:2px,color:#0284c7
+    classDef serviceLayer fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#991b1b
+
+    class Mobile,Web,API,Legacy appLayer
+    class Auth securityLayer
+    class Discovery discoveryLayer
+    class Cache cacheLayer
+    class Audit auditLayer
+    class Circuit resilienceLayer
+    class Scale scalingLayer
+    class Customer,Trading,Market,Risk,Compliance,External serviceLayer
 ```
 
 **The Validator Revolution**: The Enterprise Validator emerged as more than middleware, it became the central nervous system that enabled AI to operate at enterprise scale with enterprise requirements:
