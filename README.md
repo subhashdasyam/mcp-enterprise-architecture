@@ -1,5 +1,7 @@
 # Building Enterprise MCP Architecture: From Simple Setup to Production-Ready System
 
+> Canonical article: [Building Enterprise MCP Architecture](https://www.subhashdasyam.com/2025/09/building-enterprise-mcp-architecture.html). This version includes the original publication context and rendered architecture diagrams.
+
 ## Introduction: The AI Integration Revolution
 
 *Monday morning, 9:00 AM. The boardroom at GlobalBank fills with nervous energy as the CTO presents a demo that will either transform the company's customer service or become another failed AI initiative.*
